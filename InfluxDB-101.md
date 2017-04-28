@@ -38,20 +38,20 @@ Measurement
   - Examples in `scala_benchmark`: `result`, `commit`
   - Query: `SHOW MEASUREMENTS`
 
-Tags:
+Tags
   - Similar to an indexed column in sql
   - Examples: `benchmark`, `branch`, `source`, ...
   - Use for commonly queried meta-data
   - Tag values are always strings
   - Queries: `SHOW TAG KEYS FROM result`, `SHOW TAG VALUES FROM result WITH KEY = benchmark`
 
-Fields:
+Fields
   - Similar to non-indexed columns in sql
   - Data and metadata
   - Examples: `javaVersion`, `score`, ...
   - Query: `SHOW FIELD KEYS FROM result`
 
-Point:
+Point
   - A data entry, similar to a row in sql
   - Contains a timestamp, values for all tag keys, values for some field keys (sparse)
 
@@ -92,7 +92,7 @@ Types
     - `t`, `F`, `true`, `False`, `TRUE` are `Boolean`
     - `"s"` is `String`
 
-Writing with curl:
+Writing with curl
 
 ```
 curl -i -XPOST 'https://scala-ci.typesafe.com/influx/write?db=scala_benchmark' --data-binary 'result,benchmark=<>,branch=<>... javaVersion=<>,score=<>,... 1434055562000000000'
