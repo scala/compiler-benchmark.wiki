@@ -80,7 +80,9 @@ https://docs.influxdata.com/influxdb/v1.2/query_language/data_exploration/
 
 InfluxDB is a schemaless database: measurements, tags, and fields are created on demand.
 
-Write command syntax: https://docs.influxdata.com/influxdb/v1.2/write_protocols/line_protocol_reference/
+Write commands
+  - https://docs.influxdata.com/influxdb/v1.2/write_protocols/line_protocol_reference/
+  - Example: `'result,benchmark=<>,branch=<>... javaVersion=<>,score=<>,... 1434055562000000000'`
 
 Types
   - Measurements, tag keys, tag values and field keys are strings. Don't double-quote!
@@ -101,5 +103,9 @@ curl -i -XPOST 'https://scala-ci.typesafe.com/influx/write?db=scala_benchmark' -
 #### Deleting data
 
 Delete one or multiple series from a measurement: [`DROP SERIES`](https://docs.influxdata.com/influxdb/v1.2/query_language/database_management/#delete-series-with-drop-series)
+  - Can be used to drop a tag that's no longer in use
 
 Delete an entire measurement: [`DROP MEASUREMENT`](https://docs.influxdata.com/influxdb/v1.2/query_language/database_management/#delete-measurements-with-drop-measurement)
+
+Fields cannot be deleted, need to copy into a new measurement
+  - http://stackoverflow.com/questions/26767148/how-to-delete-columns-of-a-series-in-influxdb/
