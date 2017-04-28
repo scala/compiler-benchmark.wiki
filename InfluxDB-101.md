@@ -41,6 +41,8 @@ Measurement
 Tags:
   - Similar to an indexed column in sql
   - Examples: `benchmark`, `branch`, `source`, ...
+  - Use for commonly queried meta-data
+  - Tag values are always strings
   - Queries: `SHOW TAG KEYS FROM result`, `SHOW TAG VALUES FROM result WITH KEY = benchmark`
 
 Fields:
@@ -54,13 +56,17 @@ Point:
   - Contains a timestamp, values for all tag keys, values for some field keys (sparse)
 
 Series
-  - A measurement with a unique list of tag key-value pairs
+  - A measurement with a unique "tag set" (a set of tag key-value pairs)
   - Example: `result,benchmark=HotScalacBenchmark.compile,branch=2.12.x,source=better-files`
 
-Writing the same `(measurement,timestamp,tagKeyValues)` twice overwrites the existing point. We can exploit this to re-run a benchmark.
+Writing the same `(measurement,timestamp,tagSet)` twice overwrites the existing point. We can exploit this to re-run a benchmark.
 
+
+## Working with data
 
 #### Querying
+
+https://docs.influxdata.com/influxdb/v1.2/query_language/data_exploration/
 
   - A query requires at least one field key in the `SELECT` clause to return data
   - Tag and field keys can be quoted in double quotes (if necessary)
@@ -68,4 +74,32 @@ Writing the same `(measurement,timestamp,tagKeyValues)` twice overwrites the exi
     - Example: `SELECT * FROM result WHERE "benchmark" = 'HotScalacBenchmark.compile' LIMIT 5`
   - Regex matching: `WHERE tagName =~ /regex/`
   - Query by time: `SELECT * FROM result WHERE time > now() - 7d`
+    - `now()` is the current time in nanoseconds
 
+#### Entering data
+
+InfluxDB is a schemaless database: measurements, tags, and fields are created on demand.
+
+Write command syntax: https://docs.influxdata.com/influxdb/v1.2/write_protocols/line_protocol_reference/
+
+Types
+  - Measurements, tag keys, tag values and field keys are strings. Don't double-quote!
+    - If a tag is not provided, its value is `''`. If a write introduces a new tag, all existing points get tag value `''`.
+  - Timestamps are unix timestamps in nanos (`365199550781253`)
+  - Types for field values:
+    - `1`, `1.0` are `Double`
+    - `1i` is `Int`
+    - `t`, `F`, `true`, `False`, `TRUE` are `Boolean`
+    - `"s"` is `String`
+
+Writing with curl:
+
+```
+curl -i -XPOST 'https://scala-ci.typesafe.com/influx/write?db=scala_benchmark' --data-binary 'result,benchmark=<>,branch=<>... javaVersion=<>,score=<>,... 1434055562000000000'
+```
+
+#### Deleting data
+
+Delete one or multiple series from a measurement: [`DROP SERIES`](https://docs.influxdata.com/influxdb/v1.2/query_language/database_management/#delete-series-with-drop-series)
+
+Delete an entire measurement: [`DROP MEASUREMENT`](https://docs.influxdata.com/influxdb/v1.2/query_language/database_management/#delete-measurements-with-drop-measurement)
