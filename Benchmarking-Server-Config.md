@@ -25,6 +25,10 @@ Debian 8 [uses `systemd` by default](https://www.debian.org/releases/stable/amd6
 
 Some changes done to the system
 
+## Allow `scala` to sudo without password
+
+Run `sudo visudo` and added a line `scala ALL=(ALL) NOPASSWD: ALL` (https://askubuntu.com/a/147265).
+
 ## Disable `nfs`
 
   - `sudo systemctl disable nfs-common`
@@ -33,10 +37,6 @@ Some changes done to the system
 ## Disable `exim4`
 
 `sudo systemctl disable exim4`
-
-## Allow `scala` to sudo without password
-
-Run `sudo visudo` and added a line `scala ALL=(ALL) NOPASSWD: ALL` (https://askubuntu.com/a/147265).
 
 ## Install git
 
