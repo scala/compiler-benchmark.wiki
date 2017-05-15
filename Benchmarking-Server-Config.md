@@ -72,9 +72,13 @@ Following http://www.scala-sbt.org/0.13/docs/Installing-sbt-on-Linux.html
   - `sudo apt-get update`
   - `sudo apt-get install sbt`
 
-## Install perf
+## Install `perf`
 
 `sudo apt-get install linux-tools-3.16`
+
+## Install `cset`
+
+`sudo apt-get install cpuset`
 
 ## Jenkins Slave
 
