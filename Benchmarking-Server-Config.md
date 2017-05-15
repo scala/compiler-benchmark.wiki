@@ -100,7 +100,6 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDDdAtS0v8iZpZS7zNU2VogH6GznIqH7ILZLF1J0eef
   - 2.11.8: `1261.107 ± 5.100 ms/op` https://gist.github.com/lrytz/ecd80d67561aaefbeb8a633bec0ac1a7#file-2-11-8-log
   - 2.12.2: `1161.356 ± 3.555 ms/op` https://gist.github.com/lrytz/ecd80d67561aaefbeb8a633bec0ac1a7#file-2-12-2-log
   - 2.12.3-bin-c9c5cfd: `982.667 ± 3.495 ms/op` https://gist.github.com/lrytz/ecd80d67561aaefbeb8a633bec0ac1a7#file-2-12-3-bin-c9c5cfd-log
-```
 
 ## isolcpus
 
