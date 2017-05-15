@@ -92,3 +92,17 @@ Add
 ```
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDDdAtS0v8iZpZS7zNU2VogH6GznIqH7ILZLF1J0eef9W1oo3G9euLCcOYYv7YgzWdVkaynuwatnUvUAt1B5EgS9L106J2pcRkLvx0sOQIY7QsnqIffzwBviuV0dLO6CAkncoH0R+Q/rywF/ialsknAnZKXQQwVEPHfFzfOcIwqvXdKxVlFYEjcB8dxrflxGh0Ncxf+iuHRb1kgP3hvGcaYu21jiUIzJbsjkvqypZLsKxGWVhSbLJGzFrWJ9HjiM5Uhgek8t/3fdO68zGUolqdRDWYIxR/KBUTMC37WAiUmSWrx8gM0L0OPz2QLYwapTbqSJ92o95woLkprvO7iqyEyg5UB3mxRJzD2WDNC9nLQFpV7C1Xo+yWorQt3M3g3f01t7kehlwHCKpdKW06o7uVCLdb+qxVJiYnbjmTZSD2sr/u2vet6vrIdYatlj/C++qkfQGwrUcGD318cZ8Nl/s0LOj3T5UPapq9nmjrrZIXznCbZI/kOzZReM6EussGLAoI0MeMuMMywtpW6QhhRVG6zJT1afdyqsyN1l5cXFtHpWQo6Dd+x8ANYncJBKYND2npG8n1a0FzixViBGWHRpga4EY3r2LZG4mD3OQVy+6mtre3hoT4bgn/vIRmtqsx1aHmFVQaIRCm0lzKfhgQY8LYIEop6iYLEBLJjdwvRySZsLQ==
 ```
+
+# CPU isolation
+
+## Baseline
+
+  - 2.11.8: `1261.107 ± 5.100 ms/op` https://gist.github.com/lrytz/ecd80d67561aaefbeb8a633bec0ac1a7#file-2-11-8-log
+  - 2.12.2: `1161.356 ± 3.555 ms/op` https://gist.github.com/lrytz/ecd80d67561aaefbeb8a633bec0ac1a7#file-2-12-2-log
+  - 2.12.3-bin-c9c5cfd: `982.667 ± 3.495 ms/op` https://gist.github.com/lrytz/ecd80d67561aaefbeb8a633bec0ac1a7#file-2-12-3-bin-c9c5cfd-log
+```
+
+## isolcpus
+
+Added `isolcpus=1-3` to `/etc/default/grub`, `sudo update-grub`.
+
