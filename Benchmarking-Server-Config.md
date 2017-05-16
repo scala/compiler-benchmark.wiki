@@ -9,9 +9,6 @@ IRC, Adriaan did
 ```
 scala@scalabench:~$ cat /etc/debian_version
 8.8
-
-scala@scalabench:~$ uname -a
-Linux scalabench 3.16.0-4-amd64 #1 SMP Debian 3.16.43-2 (2017-04-30) x86_64 GNU/Linux
 ```
 
 ## Init System
@@ -51,6 +48,45 @@ Backports are only installed on demand (`sudo apt-get -t jessie-backports instal
   - cset: `sudo apt-get install cpuset`
   - `sudo apt-get install numactl`
   - cpupower (from backports): `sudo apt-get install linux-cpupower`
+
+## Kernel Upgrade
+
+Before
+```
+scala@scalabench:~$ uname -a
+Linux scalabench 3.16.0-4-amd64 #1 SMP Debian 3.16.43-2 (2017-04-30) x86_64 GNU/Linux
+
+scala@scalabench:~$ ls -al /boot
+total 20361
+drwxr-xr-x  4 root root     4096 May  9 16:06 .
+drwxr-xr-x 23 root root     4096 May 16 01:02 ..
+-rw-r--r--  1 root root   157786 Apr 30 08:32 config-3.16.0-4-amd64
+drwx------  3 root root      512 Dec 31  1969 efi
+drwxr-xr-x  5 root root     4096 May 16 00:03 grub
+-rw-r--r--  1 root root 14863507 May  9 16:06 initrd.img-3.16.0-4-amd64
+-rw-r--r--  1 root root  2681668 Apr 30 08:32 System.map-3.16.0-4-amd64
+-rw-r--r--  1 root root  3128768 Apr 30 08:31 vmlinuz-3.16.0-4-amd64
+```
+
+Install
+
+```
+scala@scalabench:~$ sudo apt-get install -t jessie-backports linux-image-amd64
+The following extra packages will be installed:
+  firmware-linux-free irqbalance linux-base linux-image-4.9.0-0.bpo.2-amd64
+The following packages will be upgraded:
+  linux-base linux-image-amd64
+
+I: /vmlinuz.old is now a symlink to boot/vmlinuz-3.16.0-4-amd64
+I: /initrd.img.old is now a symlink to boot/initrd.img-3.16.0-4-amd64
+I: /vmlinuz is now a symlink to boot/vmlinuz-4.9.0-0.bpo.2-amd64
+I: /initrd.img is now a symlink to boot/initrd.img-4.9.0-0.bpo.2-amd64
+
+scala@scalabench:~$ sudo reboot
+
+scala@scalabench:~$ uname -a
+Linux scalabench 4.9.0-0.bpo.2-amd64 #1 SMP Debian 4.9.18-1~bpo8+1 (2017-04-10) x86_64 GNU/Linux
+```
 
 ## Install Java
 
