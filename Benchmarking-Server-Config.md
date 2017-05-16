@@ -29,6 +29,12 @@ Some changes done to the system
 
 Run `sudo visudo` and added a line `scala ALL=(ALL) NOPASSWD: ALL` (https://askubuntu.com/a/147265).
 
+## Add the backports repo
+
+`sudo nano /etc/apt/sources.list.d/jessie-backports.list`, add `deb http://ftp.debian.org/debian jessie-backports main`, run `sudo apt-get update`
+
+Backports are only installed on demand (`sudo apt-get -t jessie-backports install package`).
+
 ## Disable `nfs`
 
   - `sudo systemctl disable nfs-common`
@@ -44,6 +50,7 @@ Run `sudo visudo` and added a line `scala ALL=(ALL) NOPASSWD: ALL` (https://asku
   - perf: `sudo apt-get install linux-tools-3.16`
   - cset: `sudo apt-get install cpuset`
   - `sudo apt-get install numactl`
+  - cpupower (from backports): `sudo apt-get install linux-cpupower`
 
 ## Install Java
 
