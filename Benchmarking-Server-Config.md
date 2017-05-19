@@ -88,6 +88,11 @@ scala@scalabench:~$ uname -a
 Linux scalabench 4.9.0-0.bpo.2-amd64 #1 SMP Debian 4.9.18-1~bpo8+1 (2017-04-10) x86_64 GNU/Linux
 ```
 
+## Ramdisk
+
+Added to `/etc/fstab`
+  - `tmpfs /mnt/ramdisk tmpfs defaults,size=16g 0 0`
+
 ## Install Java
 
 Following http://www.webupd8.org/2014/03/how-to-install-oracle-java-8-in-debian.html
