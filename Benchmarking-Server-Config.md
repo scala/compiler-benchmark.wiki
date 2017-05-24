@@ -44,6 +44,7 @@ Backports are only installed on demand (`sudo apt-get -t jessie-backports instal
 ## Installed packages
 
   - `sudo apt-get install git`
+  - `sudo apt-get install jq`
   - perf: `sudo apt-get install linux-tools-3.16`
   - cset: `sudo apt-get install cpuset`
   - `sudo apt-get install numactl`
