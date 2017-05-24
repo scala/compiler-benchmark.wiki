@@ -22,9 +22,17 @@ Debian 8 [uses `systemd` by default](https://www.debian.org/releases/stable/amd6
 
 Some changes done to the system
 
-## Allow `scala` to sudo without password
+## Allow sudo without password
 
-Run `sudo visudo` and added a line `scala ALL=(ALL) NOPASSWD: ALL` (https://askubuntu.com/a/147265).
+`sudo visudo`, added the following lines (https://askubuntu.com/a/147265, https://serverfault.com/questions/294661/how-to-grant-sudo-rights-only-to-specific-script-files)
+
+```
+# scala can sudo without password
+scala ALL=(ALL) NOPASSWD: ALL
+
+# jenkins can sudo benv
+jenkins ALL=(ALL) NOPASSWD: /home/jenkins/workspace/compiler-benchmark/scripts/benv
+```
 
 ## Add the backports repo
 
