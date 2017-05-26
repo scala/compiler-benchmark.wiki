@@ -102,7 +102,11 @@ curl -i -XPOST 'https://scala-ci.typesafe.com/influx/write?db=scala_benchmark' -
 
 #### Back up / copy a measurement
 
-`SELECT * INTO new_name FROM old_name`
+
+`SELECT * INTO new_name FROM old_name GROUP BY *`
+  - `GROUP BY *` is important to preserve tags as tags, otherwise they are converted to fields which causes data loss.
+  - http://docs.influxdata.com/influxdb/v1.2/query_language/data_exploration/#common-issues-with-the-into-clause
+  - http://docs.influxdata.com/influxdb/v1.2/troubleshooting/frequently-asked-questions/#why-are-my-into-queries-missing-data
   - https://github.com/influxdata/influxdb/issues/4155#issuecomment-268719194
 
 #### Deleting data
