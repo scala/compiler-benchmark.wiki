@@ -100,6 +100,12 @@ Writing with curl
 curl -i -XPOST 'https://scala-ci.typesafe.com/influx/write?db=scala_benchmark' --data-binary 'result,benchmark=<>,branch=<>... javaVersion=<>,score=<>,... 1434055562000000000'
 ```
 
+#### Changing data
+
+There's no `UPDATE`. If necessary, export, edit, import
+  - https://github.com/hgomez/influxdb
+  - https://github.com/influxdata/influxdb/issues/3904#issuecomment-268918613
+
 #### Back up / copy a measurement
 
 
