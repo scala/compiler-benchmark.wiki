@@ -100,6 +100,11 @@ Writing with curl
 curl -i -XPOST 'https://scala-ci.typesafe.com/influx/write?db=scala_benchmark' --data-binary 'result,benchmark=<>,branch=<>... javaVersion=<>,score=<>,... 1434055562000000000'
 ```
 
+#### Back up / copy a measurement
+
+`SELECT * INTO new_name FROM old_name`
+  - https://github.com/influxdata/influxdb/issues/4155#issuecomment-268719194
+
 #### Deleting data
 
 Delete one or multiple series from a measurement: [`DROP SERIES`](https://docs.influxdata.com/influxdb/v1.2/query_language/database_management/#delete-series-with-drop-series)
